@@ -1,0 +1,9 @@
+# Boot images, initramfs and blobs stay local (see SHA256SUMS in each bench folder)
+*.img
+*.cpio.gz
+*.bin
+*.dtb
+*.dtbo
+# Never publish: stock dumps contain the serial and MAC addresses; firmware is not redistributable
+/re/
+/firmware/

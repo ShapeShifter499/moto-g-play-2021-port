@@ -1,0 +1,101 @@
+0.70 Ember M2 init, kernel 7.2.9-capri+
+4.34 usb0 172.16.42.1 up
+7.51 firmware copied from modem_b (180 files)
+7.58 tqftpserv + rmtfs -r started
+8.61 modem remoteproc: running after 2s
+12.65 wlan0 present after 5s, MAC set: yes
+18.92 wifi scan: 57 BSS
+18.99 modem: MPSS.HA.1.0.c7-00011-KAMORTA_GEN_PACK-1.434452.4.519979.7
+19.01 qrtr services: 45 lines
+19.01 telnet 172.16.42.1 / serial ttyACM0
+===
+  Service Version Instance Node  Port
+       43       2       18    0     1 Subsystem control service
+       66       1      180    0     3 Service registry notification service
+       15       1        0    0    17 Test service
+       51       1        2    0    18 CoreSight remote tracing service
+       24       1        0    0    20 Thermal mitigation device service
+       23       1        0    0    21 Thermal sensors service
+       22       1        0    0    25 Time service
+       36       1        0    0    28 Persistent device configuration service
+       49       1        2    0    54 IPA control service
+       70       1        1    0    56 LTE service
+       17       1        0    0    57 Specific absorption rate service
+     4098       0        0    0    58 <unknown>
+       34       1        0    0    60 Coexistence service
+       76       1        0    0    63 SSGCCS service
+       55       1        2    0    65 QMI-SLIM service
+       50       1        0    0    66 UIMRMT service
+       12       1        0    0    68 Phonebook Management service
+        9       2        0    0    69 Voice service
+        3       1        0    0    70 Network Access Service
+       10       2        0    0    71 Card Application Toolkit service (v2)
+        1       1        0    0    72 Wireless Data Service
+        4       1        0    0    73 Quality Of Service service
+       26       1        0    0    74 Wireless data administrative service
+        7       1        0    0    75 Authentication service
+        8       1        0    0    76 AT service
+       29       1        0    0    77 Circuit switched videotelephony service
+       47       1        0    0    78 Data Port Mapper service
+       11       1        0    0    79 User Identity Module service
+       77       1        0    0    81 IMS QMI Priv service
+       71       1        0    0    83 UIMHTTP service
+      228       1        1    0    85 <unknown>
+        5       1        0    0    87 Wireless Messaging Service
+       42       1        0    0    88 Data system determination service
+        2       1        0    0    89 Device Management Service
+       48       1        0    0    93 QMI DFS service
+       68       1        0    0    94 <unknown>
+       16       2        0    0    97 Location service (~ PDS v2)
+       51       1        3    0   102 CoreSight remote tracing service
+       69       1        0    0   103 ATH10k WLAN firmware service
+     4099       0        0    0   112 <unknown>
+       57       1        0    0   114 WLPS service
+       14       1        0    1    14 Remote file system service
+     4096       1        0    1 16386 TFTP
+       64       1        1    1 16387 Service registry locator service
+  Service Version Instance Node  Port
+       43       2       18    0     1 Subsystem control service
+       66       1      180    0     3 Service registry notification service
+       15       1        0    0    17 Test service
+       51       1        2    0    18 CoreSight remote tracing service
+       24       1        0    0    20 Thermal mitigation device service
+       23       1        0    0    21 Thermal sensors service
+       22       1        0    0    25 Time service
+       36       1        0    0    28 Persistent device configuration service
+       49       1        2    0    54 IPA control service
+       70       1        1    0    56 LTE service
+       17       1        0    0    57 Specific absorption rate service
+     4098       0        0    0    58 <unknown>
+       34       1        0    0    60 Coexistence service
+       76       1        0    0    63 SSGCCS service
+       55       1        2    0    65 QMI-SLIM service
+       50       1        0    0    66 UIMRMT service
+       12       1        0    0    68 Phonebook Management service
+        9       2        0    0    69 Voice service
+        3       1        0    0    70 Network Access Service
+       10       2        0    0    71 Card Application Toolkit service (v2)
+        1       1        0    0    72 Wireless Data Service
+        4       1        0    0    73 Quality Of Service service
+       26       1        0    0    74 Wireless data administrative service
+        7       1        0    0    75 Authentication service
+        8       1        0    0    76 AT service
+       29       1        0    0    77 Circuit switched videotelephony service
+       47       1        0    0    78 Data Port Mapper service
+       11       1        0    0    79 User Identity Module service
+       77       1        0    0    81 IMS QMI Priv service
+       71       1        0    0    83 UIMHTTP service
+      228       1        1    0    85 <unknown>
+        5       1        0    0    87 Wireless Messaging Service
+       42       1        0    0    88 Data system determination service
+        2       1        0    0    89 Device Management Service
+       48       1        0    0    93 QMI DFS service
+       68       1        0    0    94 <unknown>
+       16       2        0    0    97 Location service (~ PDS v2)
+       51       1        3    0   102 CoreSight remote tracing service
+       69       1        0    0   103 ATH10k WLAN firmware service
+     4099       0        0    0   112 <unknown>
+       57       1        0    0   114 WLPS service
+       14       1        0    1    14 Remote file system service
+     4096       1        0    1 16386 TFTP
+       64       1        1    1 16387 Service registry locator service

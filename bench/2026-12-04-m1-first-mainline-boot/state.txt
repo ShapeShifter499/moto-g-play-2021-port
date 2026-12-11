@@ -1,0 +1,9 @@
+162.71 1299.67
+              total        used        free      shared  buff/cache   available
+Mem:           2705          32        2662           6          11        2653
+ 179        0   30535680 mmcblk0
+[1;36mremoteproc0[m
+modem offline modem.mdt
+[1;36mlo[m    [1;36musb0[m
+[1;36mtcpm-source-psy-1c40000.spmi:pmic@2:typec@1500[m
+29800 29800 30500 29800 

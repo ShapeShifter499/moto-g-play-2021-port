@@ -1,0 +1,205 @@
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 3941ff74a..9bd50d674 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -335,6 +335,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sdm850-lenovo-yoga-c630.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sdm850-samsung-w737.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sdx75-idp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm4250-motorola-capri.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm4250-motorola-guamna.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm4250-oneplus-billie2.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm4450-qrd.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm6115-fxtec-pro1x.dtb
+diff --git a/arch/arm64/kernel/capri-early-console.c b/arch/arm64/kernel/capri-early-console.c
+index e9ce26953..57defaf78 100644
+--- a/arch/arm64/kernel/capri-early-console.c
++++ b/arch/arm64/kernel/capri-early-console.c
+@@ -20,8 +20,40 @@ static void __iomem *capri_fb;
+ static unsigned int capri_x, capri_y = 2;
+ static struct console capri_console;
+ 
++
++/* guamna bring-up breadcrumbs (Ember, 2026-12-04): mirror the earliest log into the
++ * ramoops console zone (0xaf03f800, the layout of both the stock and this DT) so the
++ * stock kernel shows it as /sys/fs/pstore/console-ramoops-0 after a reset.
++ * Active only while early_ioremap() is usable (until capri_early_console_remap).
++ */
++#define CRUMB_BASE 0xaf03f800UL
++#define CRUMB_HDR 12
++#define CRUMB_DATA (0x40000 - CRUMB_HDR)
++static unsigned int crumb_pos;
++static bool crumb_off;
++static void __init crumb_write(const char *s, unsigned int n)
++{
++ u32 __iomem *hdr; void __iomem *d;
++ if (crumb_off || system_state >= SYSTEM_RUNNING) return;
++ if (n > CRUMB_DATA - crumb_pos) n = CRUMB_DATA - crumb_pos;
++ if (!n) return;
++ d = early_ioremap(CRUMB_BASE + CRUMB_HDR + crumb_pos, n);
++ if (!d) return;
++ memcpy_toio(d, s, n);
++ early_iounmap(d, n);
++ crumb_pos += n;
++ hdr = early_ioremap(CRUMB_BASE, CRUMB_HDR);
++ if (!hdr) return;
++ writel_relaxed(0x43474244, hdr);      /* PERSISTENT_RAM_SIG, console zone */
++ writel_relaxed(crumb_pos, hdr + 1);   /* start = write position */
++ writel_relaxed(crumb_pos, hdr + 2);   /* size */
++ wmb();
++ early_iounmap(hdr, CRUMB_HDR);
++}
++
+ static void __ref capri_write(struct console *con, const char *s, unsigned int n)
+ {
++ if (!capri_fb) crumb_write(s, n);
+  /* machine_emergency_restart() changes system_state before printing.
+   * early_ioremap() then WARNs, recursively calling this console forever.
+   * Keep the original panic visible instead of issuing illegal late maps.
+@@ -69,6 +101,7 @@ void __init capri_early_console_init(void)
+ 
+ static int __init capri_early_console_remap(void)
+ {
++ crumb_off = true;
+  capri_fb = ioremap(CAPRI_FB_BASE, CAPRI_FB_SIZE);
+  if (!capri_fb) unregister_console(&capri_console);
+  return capri_fb ? 0 : -ENOMEM;
+diff --git a/arch/arm64/kernel/capri-fdt.c b/arch/arm64/kernel/capri-fdt.c
+index 5f7755ba6..2c8904e72 100644
+--- a/arch/arm64/kernel/capri-fdt.c
++++ b/arch/arm64/kernel/capri-fdt.c
+@@ -9,6 +9,11 @@
+ #include <linux/sizes.h>
+ #include <linux/string.h>
+ #include <asm/memory.h>
++#include <asm/early_ioremap.h>
++#include <linux/arm-smccc.h>
++#include <linux/io.h>
++#include <linux/slab.h>
++#include <uapi/linux/psci.h>
+ #include <generated/capri-dtb.h>
+ #include "capri-wifi-mac.h"
+ 
+@@ -60,7 +65,8 @@ void * __init capri_prepare_fdt(const void *firmware, phys_addr_t *phys, int *si
+ 
+  if (!firmware || fdt_check_header(firmware))
+   panic("Capri FDT: invalid firmware DT");
+- if (fdt_node_check_compatible(firmware, 0, "qcom,bengal-capri"))
++ if (fdt_node_check_compatible(firmware, 0, "qcom,bengal-capri") &&
++	    fdt_node_check_compatible(firmware, 0, "qcom,bengal-guamna"))
+   panic("Capri FDT: unexpected board, refusing local DT override");
+  if (fdt_address_cells(firmware, 0) != 2 || fdt_size_cells(firmware, 0) != 2)
+   panic("Capri FDT: unexpected memory cell format");
+@@ -90,3 +96,29 @@ void * __init capri_prepare_fdt(const void *firmware, phys_addr_t *phys, int *si
+  pr_info("Capri: mainline DT, firmware RAM map and initramfs retained\n");
+  return fdt;
+ }
++
++/* guamna bring-up probe (Ember, 2026-12-04): "gprobe=N" on the command line makes
++ * checkpoint N write the Qualcomm IMEM fastboot cookie and PSCI-reset. Landing in
++ * fastboot proves checkpoint N was reached. Throwaway bring-up code.
++ */
++static int guamna_probe_target = -1;
++void guamna_probe(int n);
++void __ref guamna_probe(int n)
++{
++	void __iomem *r;
++	struct arm_smccc_res res;
++
++	if (guamna_probe_target < 0) {
++		const char *p = strstr(boot_command_line, "gprobe=");
++		guamna_probe_target = p ? (int)simple_strtol(p + 7, NULL, 10) : 0;
++	}
++	if (guamna_probe_target != n)
++		return;
++	r = slab_is_available() ? ioremap(0x0c12565c, 4) : early_ioremap(0x0c12565c, 4);
++	if (r)
++		writel(0x77665500, r);
++	mb();
++	arm_smccc_smc(PSCI_0_2_FN_SYSTEM_RESET, 0, 0, 0, 0, 0, 0, 0, &res);
++	while (1)
++		cpu_relax();
++}
+diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
+index 69469ed86..d7f52211d 100644
+--- a/arch/arm64/kernel/setup.c
++++ b/arch/arm64/kernel/setup.c
+@@ -168,6 +168,7 @@ static void __init smp_build_mpidr_hash(void)
+ }
+ 
+ extern void capri_early_console_init(void);
++extern void guamna_probe(int n);
+ extern void *capri_prepare_fdt(const void *, phys_addr_t *, int *);
+ 
+ static void __init setup_machine_fdt(phys_addr_t dt_phys)
+@@ -204,6 +205,7 @@ static void __init setup_machine_fdt(phys_addr_t dt_phys)
+ 			cpu_relax();
+ 	}
+ 
++	guamna_probe(1);
+ 	/* The Capri DT already has a permanent __ro_after_init mapping. */
+ 	if (!IS_ENABLED(CONFIG_ARM64_MOTOROLA_CAPRI_BOOT))
+ 		fixmap_remap_fdt(dt_phys, &size, PAGE_KERNEL_RO);
+@@ -378,6 +380,7 @@ void __init __no_sanitize_address setup_arch(char **cmdline_p)
+ 	init_task.thread_info.ttbr0 = phys_to_ttbr(__pa_symbol(reserved_pg_dir));
+ #endif
+ 
++	guamna_probe(2);
+ 	if (boot_args[1] || boot_args[2] || boot_args[3]) {
+ 		pr_err("WARNING: x1-x3 nonzero in violation of boot protocol:\n"
+ 			"\tx1: %016llx\n\tx2: %016llx\n\tx3: %016llx\n"
+diff --git a/init/main.c b/init/main.c
+index dd7b2a659..c5924bf71 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -1541,6 +1541,7 @@ void __weak free_initmem(void)
+ 	free_initmem_default(POISON_FREE_INITMEM);
+ }
+ 
++extern void guamna_probe(int n);
+ static int __ref kernel_init(void *unused)
+ {
+ 	int ret;
+@@ -1575,6 +1576,7 @@ static int __ref kernel_init(void *unused)
+ 
+ 	do_sysctl_args();
+ 
++	guamna_probe(5);
+ 	if (ramdisk_execute_command) {
+ 		ret = run_init_process(ramdisk_execute_command);
+ 		if (!ret)
+@@ -1660,7 +1662,9 @@ static noinline void __init kernel_init_freeable(void)
+ 	padata_init();
+ 	page_alloc_init_late();
+ 
++	guamna_probe(3);
+ 	do_basic_setup();
++	guamna_probe(4);
+ 
+ 	kunit_run_all_tests();
+ 
+diff --git a/scripts/capri/embed-dtb.py b/scripts/capri/embed-dtb.py
+index 562f46625..edeeba47a 100644
+--- a/scripts/capri/embed-dtb.py
++++ b/scripts/capri/embed-dtb.py
+@@ -18,7 +18,7 @@ def main():
+     size = struct.unpack_from(">I", data, 4)[0]
+     if size != len(data) or size >= 128 * 1024:
+         parser.error("DTB size must match its header and fit the 128 KiB buffer")
+-    if b"motorola,capri\0" not in data:
++    if b"motorola,capri\0" not in data and b"motorola,guamna\0" not in data:
+         parser.error("input is not the Motorola Moto G10 device tree")
+     text = "/* Generated by scripts/capri/embed-dtb.py. */\n"
+     text += "static const unsigned char capri_dtb[] __initconst __aligned(8) = {\n"
+diff --git a/scripts/capri/wrap-image.py b/scripts/capri/wrap-image.py
+index 354b7a112..d06d5acc8 100644
+--- a/scripts/capri/wrap-image.py
++++ b/scripts/capri/wrap-image.py
+@@ -20,7 +20,7 @@ def main():
+     offset, size, flags = struct.unpack_from("<QQQ", data, 8)
+     if offset != 0 or size == 0:
+         parser.error("expected an unwrapped Image with zero text offset")
+-    if b"motorola,capri\0" not in data:
++    if b"motorola,capri\0" not in data and b"motorola,guamna\0" not in data:
+         parser.error("Image does not contain the Moto G10 device tree")
+ 
+     # The bootloader loads at base + 0x80000. Put the unchanged kernel at

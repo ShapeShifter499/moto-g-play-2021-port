@@ -1,0 +1,75 @@
+#!/bin/busybox sh
+# guamna bring-up milestone 2 init (Ember, 2026-12-05). RAM-only.
+# Storage is only READ: the modem firmware partition is mounted ro, and rmtfs runs
+# with -r (EFS partitions opened O_RDONLY, modem writes kept in a RAM shadow).
+/bin/busybox --install -s
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+mkdir -p /proc /sys /dev /tmp /run /mnt/modem /sys/kernel/config
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev
+mkdir -p /dev/pts; mount -t devpts devpts /dev/pts
+mount -t configfs configfs /sys/kernel/config; mount -t debugfs debugfs /sys/kernel/debug 2>/dev/null
+mount -t tmpfs tmpfs /run
+S=/tmp/m2-status.txt
+say(){ echo "[m2] $*" > /dev/tty0; echo "[m2] $*" > /dev/kmsg; echo "$(cut -d' ' -f1 /proc/uptime) $*" >> $S; }
+say "Ember M2 init, kernel $(uname -r)"
+
+# by-partlabel links (no udev here). init can start before the eMMC partitions
+# appear (run 1: init at 0.78 s, mmcblk0 partitions at 0.80 s), so wait for them.
+slot=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^androidboot.slot_suffix=//p'); slot=${slot:-_b}
+for i in $(seq 1 100); do grep -qs "^PARTNAME=modem$slot$" /sys/class/block/*/uevent && break; sleep 0.2; done
+mkdir -p /dev/disk/by-partlabel
+for u in /sys/class/block/*/uevent; do
+  n=$(sed -n 's/^PARTNAME=//p' $u); d=$(sed -n 's/^DEVNAME=//p' $u)
+  [ -n "$n" ] && ln -sf /dev/$d /dev/disk/by-partlabel/$n
+done
+
+# USB gadget: NCM + ACM
+G=/sys/kernel/config/usb_gadget/g1
+mkdir -p $G && cd $G
+echo 0x18d1 > idVendor; echo 0xd001 > idProduct
+mkdir -p strings/0x409; echo guamna-mainline > strings/0x409/serialnumber
+echo Motorola > strings/0x409/manufacturer; echo "Moto G Play 2021 mainline" > strings/0x409/product
+mkdir -p functions/ncm.usb0 functions/acm.usb0 configs/c.1/strings/0x409
+echo "NCM+ACM" > configs/c.1/strings/0x409/configuration
+ln -s $G/functions/ncm.usb0 configs/c.1/; ln -s $G/functions/acm.usb0 configs/c.1/
+i=0; while [ -z "$(ls /sys/class/udc 2>/dev/null)" ] && [ $i -lt 60 ]; do sleep 1; i=$((i+1)); done
+ls /sys/class/udc | head -1 > UDC; cd /
+sleep 2
+ifconfig usb0 172.16.42.1 netmask 255.255.255.0 up && say "usb0 172.16.42.1 up"
+printf 'start 172.16.42.2\nend 172.16.42.2\ninterface usb0\noption subnet 255.255.255.0\nlease_file /tmp/udhcpd.leases\n' > /tmp/udhcpd.conf
+touch /tmp/udhcpd.leases; udhcpd /tmp/udhcpd.conf
+telnetd -b 172.16.42.1 -l /bin/sh
+(while true; do getty -n -l /bin/sh 115200 ttyGS0 vt100 2>/dev/null; sleep 2; done) &
+
+# modem firmware from the phone's own modem partition, read-only
+# guamna's modem partition is ext4 (capri's is vfat); noload = no journal replay, no writes
+if mount -t ext4 -o ro,noload /dev/disk/by-partlabel/modem$slot /mnt/modem ||
+   mount -t vfat -o ro /dev/disk/by-partlabel/modem$slot /mnt/modem; then
+  cp /mnt/modem/image/* /lib/firmware/ && say "firmware copied from modem$slot ($(ls /lib/firmware | wc -l) files)"
+  cp /mnt/modem/image/bdwlan_guamna_ipa.bin /lib/firmware/ath10k/WCN3990/hw1.0/board.bin
+  umount /mnt/modem
+else
+  say "modem$slot mount FAILED"
+fi
+
+# Qualcomm services: in-kernel qrtr ns + pd-mapper; userspace tqftpserv + rmtfs
+tqftpserv > /tmp/tqftpserv.log 2>&1 &
+rmtfs -r -P -s -v > /tmp/rmtfs.log 2>&1 &
+say "tqftpserv + rmtfs -r started"
+for i in $(seq 1 60); do
+  st=$(for r in /sys/class/remoteproc/*; do [ "$(cat $r/name)" = modem ] && cat $r/state; done)
+  [ "$st" = running ] && break; sleep 1
+done
+say "modem remoteproc: ${st:-?} after ${i}s"
+for i in $(seq 1 60); do [ -e /sys/class/net/wlan0 ] && break; sleep 1; done
+if [ -e /sys/class/net/wlan0 ]; then
+  say "wlan0 present after ${i}s, MAC set: $([ -s /sys/class/net/wlan0/address ] && echo yes)"
+  ip link set wlan0 up; sleep 2
+  n=$(iw dev wlan0 scan 2>/tmp/scan.err | grep -c '^BSS'); say "wifi scan: $n BSS"
+  say "modem: $(timeout 20 qmicli -d qrtr://0 --dms-get-revision 2>&1 | sed -n "s/.*Revision: '\([^ ]*\).*/\1/p")"
+else
+  say "no wlan0 after 60s"
+fi
+qrtr-lookup > /tmp/qrtr-lookup.txt 2>&1; say "qrtr services: $(grep -c . /tmp/qrtr-lookup.txt) lines"
+say "telnet 172.16.42.1 / serial ttyACM0"
+while true; do dmesg > /tmp/dmesg.txt; sleep 10; done

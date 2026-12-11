@@ -1,0 +1,5 @@
+ arch/arm64/boot/dts/qcom/Makefile | 1 +
+ arch/arm64/kernel/capri-fdt.c     | 3 ++-
+ scripts/capri/embed-dtb.py        | 2 +-
+ scripts/capri/wrap-image.py       | 2 +-
+ 4 files changed, 5 insertions(+), 3 deletions(-)

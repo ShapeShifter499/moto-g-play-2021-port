@@ -1,0 +1,35 @@
+#!/bin/busybox sh
+# guamna bring-up milestone 1 init (Ember, 2026-12-04). RAM-only; touches no storage.
+/bin/busybox --install -s /bin
+export PATH=/bin
+mkdir -p /proc /sys /dev /tmp /mnt /sys/kernel/config
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev
+mount -t configfs configfs /sys/kernel/config; mount -t debugfs debugfs /sys/kernel/debug 2>/dev/null
+mount -t pstore pstore /sys/fs/pstore 2>/dev/null
+say(){ echo "[guamna-init] $*" > /dev/tty0; echo "[guamna-init] $*" > /dev/kmsg; }
+say "init started, kernel $(uname -r)"
+G=/sys/kernel/config/usb_gadget/g1
+mkdir -p $G && cd $G
+echo 0x18d1 > idVendor; echo 0xd001 > idProduct
+mkdir -p strings/0x409; echo guamna-mainline > strings/0x409/serialnumber
+echo Motorola > strings/0x409/manufacturer; echo "Moto G Play 2021 mainline" > strings/0x409/product
+mkdir -p functions/ncm.usb0 functions/acm.usb0 configs/c.1/strings/0x409
+echo "NCM+ACM" > configs/c.1/strings/0x409/configuration
+ln -s $G/functions/ncm.usb0 configs/c.1/; ln -s $G/functions/acm.usb0 configs/c.1/
+i=0; while [ -z "$(ls /sys/class/udc 2>/dev/null)" ] && [ $i -lt 60 ]; do sleep 1; i=$((i+1)); done
+UDC=$(ls /sys/class/udc | head -1); say "UDC='$UDC' after ${i}s"
+echo "$UDC" > UDC
+cd /
+sleep 2
+ifconfig usb0 172.16.42.1 netmask 255.255.255.0 up && say "usb0 172.16.42.1 up" || say "usb0 FAILED"
+printf 'start 172.16.42.2\nend 172.16.42.2\ninterface usb0\noption subnet 255.255.255.0\nlease_file /tmp/udhcpd.leases\n' > /tmp/udhcpd.conf
+touch /tmp/udhcpd.leases; udhcpd /tmp/udhcpd.conf
+telnetd -l /bin/sh -p 23
+(while true; do getty -n -l /bin/sh 115200 ttyGS0 vt100 2>/dev/null; sleep 2; done) &
+mkdir -p /www; httpd -h /www -p 80
+say "telnet 172.16.42.1 / http://172.16.42.1/dmesg.txt"
+while true; do
+  dmesg > /www/dmesg.txt
+  { echo "uptime $(cut -d' ' -f1 /proc/uptime)"; ls /sys/class/udc; cat /proc/partitions | awk 'NR>2{print $4}' | tr '\n' ' '; } > /www/status.txt
+  sleep 5
+done

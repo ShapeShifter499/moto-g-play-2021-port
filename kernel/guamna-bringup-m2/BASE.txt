@@ -1,0 +1,1 @@
+base: michaelmcallister/linux-motorola-capri capri-7.2 @ 232c314e8909dd77395b2c553e7dda2232e4a4cc (uncommitted working-tree diff)

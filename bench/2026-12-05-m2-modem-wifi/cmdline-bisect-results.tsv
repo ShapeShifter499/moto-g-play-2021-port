@@ -1,0 +1,6 @@
+T0-control	LINEAGE	consoleblank=0
+T1-first5	GADGET	androidboot.console=ttyMSM0 androidboot.hardware=qcom androidboot.memcg=1 console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a90000 consoleblank=0
+T2-console	GADGET	console=ttyMSM0,115200n8 consoleblank=0
+T3-tty0	LINEAGE	console=tty0 consoleblank=0
+T4-msm-then-tty0	GADGET	console=ttyMSM0,115200n8 console=tty0 consoleblank=0
+T5-msm-nobaud	LINEAGE	console=ttyMSM0 consoleblank=0

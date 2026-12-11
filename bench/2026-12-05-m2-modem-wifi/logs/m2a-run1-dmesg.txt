@@ -1,0 +1,341 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[    0.000000] Linux version 7.2.9-capri+ (kumo02@nym-skyforge) (aarch64-linux-gnu-gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.47) #6 SMP PREEMPT Sat Dec  5 01:49:52 PST 2026
+[    0.000000] printk: legacy bootconsole [caprifb0] enabled
+[    0.000000] Capri early framebuffer console: before firmware DT replacement
+[    0.000000] Capri: bootloader Wi-Fi address retained in device tree
+[    0.000000] Capri: mainline DT, firmware RAM map and initramfs retained
+[    0.000000] Machine model: Motorola Moto G Play 2021
+[    0.000000] OF: reserved mem: 0x0000000045700000..0x0000000045cfffff (6144 KiB) nomap non-reusable memory@45700000
+[    0.000000] OF: reserved mem: 0x0000000045e00000..0x0000000045f3ffff (1280 KiB) nomap non-reusable memory@45e00000
+[    0.000000] OF: reserved mem: 0x0000000045fff000..0x0000000045ffffff (4 KiB) nomap non-reusable memory@45fff000
+[    0.000000] OF: reserved mem: 0x0000000046000000..0x00000000461fffff (2048 KiB) nomap non-reusable memory@46000000
+[    0.000000] OF: reserved mem: 0x0000000046200000..0x0000000047ffffff (30720 KiB) nomap non-reusable memory@46200000
+[    0.000000] OF: reserved mem: 0x000000004ab00000..0x00000000513fffff (107520 KiB) nomap non-reusable memory@4ab00000
+[    0.000000] OF: reserved mem: 0x0000000051400000..0x00000000518fffff (5120 KiB) nomap non-reusable memory@51400000
+[    0.000000] OF: reserved mem: 0x0000000051900000..0x00000000519fffff (1024 KiB) nomap non-reusable memory@51900000
+[    0.000000] OF: reserved mem: 0x0000000051a00000..0x00000000521fffff (8192 KiB) nomap non-reusable memory@51a00000
+[    0.000000] OF: reserved mem: 0x0000000052200000..0x0000000053dfffff (28672 KiB) nomap non-reusable memory@53800000
+[    0.000000] OF: reserved mem: 0x0000000053e00000..0x0000000053e0ffff (64 KiB) nomap non-reusable memory@56100000
+[    0.000000] OF: reserved mem: 0x0000000053e10000..0x0000000053e14fff (20 KiB) nomap non-reusable memory@56110000
+[    0.000000] OF: reserved mem: 0x0000000053e15000..0x0000000053e16fff (8 KiB) nomap non-reusable memory@56115000
+[    0.000000] OF: reserved mem: 0x000000005c000000..0x000000005cefffff (15360 KiB) nomap non-reusable memory@5c000000
+[    0.000000] OF: reserved mem: 0x000000005cf00000..0x000000005cffffff (1024 KiB) nomap non-reusable memory@5cf00000
+[    0.000000] OF: reserved mem: 0x0000000060000000..0x00000000638fffff (58368 KiB) nomap non-reusable memory@60000000
+[    0.000000] OF: reserved mem: 0x0000000089b01000..0x0000000089d00fff (2048 KiB) nomap non-reusable memory@89b01000
+[    0.000000] OF: reserved mem: 0x00000000af000000..0x00000000af0bf7ff (766 KiB) map non-reusable ramoops@af000000
+[    0.000000] OF: reserved mem: 0x00000000aef9d800..0x00000000aeffffff (394 KiB) nomap non-reusable motorola-debug@aef9d800
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] psci: OSI mode supported.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -3
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000456fffff]
+[    0.000000]   node   0: [mem 0x0000000045700000-0x0000000045cfffff]
+[    0.000000]   node   0: [mem 0x0000000045d00000-0x0000000045dfffff]
+[    0.000000]   node   0: [mem 0x0000000045e00000-0x0000000045f3ffff]
+[    0.000000]   node   0: [mem 0x0000000045f40000-0x0000000045ffefff]
+[    0.000000]   node   0: [mem 0x0000000045fff000-0x0000000047ffffff]
+[    0.000000]   node   0: [mem 0x0000000048000000-0x000000004aafffff]
+[    0.000000]   node   0: [mem 0x000000004ab00000-0x0000000053e16fff]
+[    0.000000]   node   0: [mem 0x0000000053e17000-0x000000005bffffff]
+[    0.000000]   node   0: [mem 0x000000005c000000-0x000000005cffffff]
+[    0.000000]   node   0: [mem 0x000000005d000000-0x000000005fffffff]
+[    0.000000]   node   0: [mem 0x0000000060000000-0x00000000638fffff]
+[    0.000000]   node   0: [mem 0x0000000063900000-0x000000007e57ffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x0000000089b00fff]
+[    0.000000]   node   0: [mem 0x0000000089b01000-0x0000000089d00fff]
+[    0.000000]   node   0: [mem 0x0000000089d01000-0x00000000aef9cfff]
+[    0.000000]   node   0: [mem 0x00000000aef9e000-0x00000000aeffffff]
+[    0.000000]   node   0: [mem 0x00000000af000000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] On node 0, zone Normal: 6784 pages in unavailable ranges
+[    0.000000] On node 0, zone Normal: 1 pages in unavailable ranges
+[    0.000000] percpu: Embedded 21 pages/cpu s47320 r8192 d30504 u86016
+[    0.000000] pcpu-alloc: s47320 r8192 d30504 u86016 alloc=21*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off androidboot.hardware=qcom androidboot.memcg=1 console=null loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 consoleblank=0 quiet androidboot.verifiedbootstate=orange androidboot.keymaster=1 androidboot.bootdevice=4744000.sdhci androidboot.fstab_suffix=emmc androidboot.boot_devices=soc/4744000.sdhci androidboot.serialno=REDACTED androidboot.device=guamna androidboot.revision=pvt androidboot.hwrev=0xC000 androidboot.radio=GWLC androidboot.powerup_reason=0x00004000 androidboot.bootreason=reboot msm_poweroff.download_mode=0 wifimacaddr=XX:XX:XX:XX:XX:XX,XX:XX:XX:XX:XX:XX androidboot.btmacaddr=XX:XX:XX:XX:XX:XX androidboot.bootloader=MBM-3.0-guamna_retail-1b6b9b39dde-230331 androidboot.carrier=retus androidboot.hardware.sku=XT2093-4 androidboot.mode=normal androidboot.baseband=msm msm_drm.dsi_display0=qcom,mdss_dsi_hx83102d_hlt_video: androidboot.slot_suffix=_b rootwait ro init=/init \
+[    0.000000] Kernel command line: androidboot.dtbo_idx=2 androidboot.dtb_idx=0 storage_mfrid=0x90 androidboot.dualsim=false androidboot.secure_hardware=1 androidboot.cid=0x0032 androidboot.write_protect=0 androidboot.bl_state=2 androidboot.ssm_data=00000000000F3330
+[    0.000000] Unknown kernel command line parameters "rcu_nocbs=0-7 wifimacaddr=XX:XX:XX:XX:XX:XX,XX:XX:XX:XX:XX:XX storage_mfrid=0x90", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000fbf58000-0x00000000fc358000] (4MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 779647
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] 	All grace periods are expedited (rcu_expedited).
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 640 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x000000000f300000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000000] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.000087] Console: colour dummy device 80x25
+[    0.000117] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[    0.000129] pid_max: default: 32768 minimum: 301
+[    0.000395] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.000415] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.000705] VFS: Finished mounting rootfs on nullfs
+[    0.002681] rcu: Hierarchical SRCU implementation.
+[    0.002692] rcu: 	Max phase no-delay instances is 1000.
+[    0.002869] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.003256] smp: Bringing up secondary CPUs ...
+[    0.005235] Detected VIPT I-cache on CPU1
+[    0.005401] GICv3: CPU1: found redistributor 1 region 0:0x000000000f320000
+[    0.005475] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+[    0.007353] Detected VIPT I-cache on CPU2
+[    0.007498] GICv3: CPU2: found redistributor 2 region 0:0x000000000f340000
+[    0.007559] CPU2: Booted secondary processor 0x0000000002 [0x51af8014]
+[    0.009371] Detected VIPT I-cache on CPU3
+[    0.009518] GICv3: CPU3: found redistributor 3 region 0:0x000000000f360000
+[    0.009577] CPU3: Booted secondary processor 0x0000000003 [0x51af8014]
+[    0.012188] CPU features: detected: Spectre-v2
+[    0.012240] CPU features: detected: Spectre-v4
+[    0.012261] CPU features: detected: Spectre-BHB
+[    0.012280] Detected VIPT I-cache on CPU4
+[    0.012667] GICv3: CPU4: found redistributor 100 region 0:0x000000000f380000
+[    0.012769] CPU4: Booted secondary processor 0x0000000100 [0x51af8002]
+[    0.014826] Detected VIPT I-cache on CPU5
+[    0.015212] GICv3: CPU5: found redistributor 101 region 0:0x000000000f3a0000
+[    0.015309] CPU5: Booted secondary processor 0x0000000101 [0x51af8002]
+[    0.017393] Detected VIPT I-cache on CPU6
+[    0.017790] GICv3: CPU6: found redistributor 102 region 0:0x000000000f3c0000
+[    0.017889] CPU6: Booted secondary processor 0x0000000102 [0x51af8002]
+[    0.019931] Detected VIPT I-cache on CPU7
+[    0.020333] GICv3: CPU7: found redistributor 103 region 0:0x000000000f3e0000
+[    0.020431] CPU7: Booted secondary processor 0x0000000103 [0x51af8002]
+[    0.020647] smp: Brought up 1 node, 8 CPUs
+[    0.020680] SMP: Total of 8 processors activated.
+[    0.020685] CPU: All CPU(s) started at EL1
+[    0.020690] CPU features: detected: 32-bit EL0 Support
+[    0.020695] CPU features: detected: CRC32 instructions
+[    0.020884] alternatives: applying system-wide alternatives
+[    0.022485] Memory: 2749384K/3118588K available (8704K kernel code, 1150K rwdata, 3896K rodata, 2368K init, 281K bss, 362964K reserved, 0K cma-reserved)
+[    0.023491] devtmpfs: initialized
+[    0.035749] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.035860] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.035945] 28608 pages in range for non-PLT usage
+[    0.035951] 520128 pages in range for PLT usage
+[    0.037096] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.038412] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.039594] thermal_sys: Registered thermal governor 'step_wise'
+[    0.039687] cpuidle: using governor menu
+[    0.039799] NET: Registered PF_QIPCRTR protocol family
+[    0.040575] ASID allocator initialised with 65536 entries
+[    0.041568] printk: legacy console [ramoops-1] enabled
+[    0.042040] pstore: Registered ramoops as persistent store backend
+[    0.042048] ramoops: using 0xbf800@0xaf000000, ecc: 0
+[    0.044015] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.049146] /soc@0/spmi@1c40000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@4ef8800/usb@4e00000
+[    0.049299] /soc@0/usb@4ef8800/usb@4e00000: Fixed dependency cycle(s) with /soc@0/spmi@1c40000/pmic@2/typec@1500/connector
+[    0.049444] /soc@0/interrupt-controller@f200000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@f200000
+[    0.053575] /soc@0/spmi@1c40000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@4ef8800/usb@4e00000
+[    0.055582] /soc@0/usb@4ef8800/usb@4e00000: Fixed dependency cycle(s) with /soc@0/spmi@1c40000/pmic@2/typec@1500/connector
+[    0.063608] iommu: Default domain type: Translated
+[    0.063633] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.064772] usbcore: registered new interface driver usbfs
+[    0.064903] usbcore: registered new interface driver hub
+[    0.064991] usbcore: registered new device driver usb
+[    0.069397] Advanced Linux Sound Architecture Driver Initialized.
+[    0.070381] Bluetooth: Core ver 2.22
+[    0.070453] NET: Registered PF_BLUETOOTH protocol family
+[    0.070472] Bluetooth: HCI device and connection manager initialized
+[    0.070499] Bluetooth: HCI socket layer initialized
+[    0.070519] Bluetooth: L2CAP socket layer initialized
+[    0.070552] Bluetooth: SCO socket layer initialized
+[    0.072885] clocksource: Switched to clocksource arch_sys_counter
+[    0.081389] s6: Bringing 0uV into 320000-320000uV
+[    0.082096] s7: Bringing 0uV into 1280000-1280000uV
+[    0.082748] s8: Bringing 0uV into 1064000-1064000uV
+[    0.083259] l1: Bringing 0uV into 952000-952000uV
+[    0.083789] l4: Bringing 0uV into 488000-488000uV
+[    0.084303] l5: Bringing 0uV into 1648000-1648000uV
+[    0.084784] l6: Bringing 0uV into 576000-576000uV
+[    0.085371] l7: Bringing 0uV into 1200000-1200000uV
+[    0.085993] l8: Bringing 0uV into 640000-640000uV
+[    0.086717] l9: Bringing 0uV into 1800000-1800000uV
+[    0.087392] l10: Bringing 0uV into 1704000-1704000uV
+[    0.087918] l11: Bringing 0uV into 1704000-1704000uV
+[    0.088423] l12: Bringing 0uV into 1624000-1624000uV
+[    0.089089] l13: Bringing 0uV into 1504000-1504000uV
+[    0.089608] l14: Bringing 0uV into 1704000-1704000uV
+[    0.090160] l15: Bringing 0uV into 2920000-2920000uV
+[    0.090680] l16: Bringing 0uV into 1800000-1800000uV
+[    0.091320] l17: Bringing 0uV into 1304000-1304000uV
+[    0.091473] NET: Registered PF_INET protocol family
+[    0.091832] l18: Bringing 0uV into 1104000-1104000uV
+[    0.091936] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.092380] l19: Bringing 0uV into 1624000-1624000uV
+[    0.092953] l20: Bringing 0uV into 1624000-1624000uV
+[    0.093503] l21: Bringing 0uV into 2400000-2400000uV
+[    0.094059] l22: Bringing 0uV into 2952000-2952000uV
+[    0.094614] l23: Bringing 0uV into 3296000-3296000uV
+[    0.095147] l24: Bringing 0uV into 2704000-2704000uV
+[    0.102497] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.102603] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.102675] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.103215] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.105299] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.105524] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.106151] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.109128] Unpacking initramfs...
+[    0.119042] Initialise system trusted keyrings
+[    0.119298] workingset: timestamp_bits=46 (anon: 41) max_order=20 bucket_order=0 (anon: 0)
+[    0.120052] fuse: init (API version 7.45)
+[    0.120805] Key type asymmetric registered
+[    0.120831] Asymmetric key parser 'x509' registered
+[    0.154794] zram: Added device: zram0
+[    0.155826] spmi_pmic_arb 1c40000.spmi: PMIC arbiter version v5 (0x50010000)
+[    0.165278] /soc@0/spmi@1c40000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@4ef8800/usb@4e00000
+[    0.167544] /soc@0/spmi@1c40000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@4ef8800/usb@4e00000
+[    0.175708] usbcore: registered new interface driver xpad
+[    0.178514] rtc-pm8xxx 1c40000.spmi:pmic@0:rtc@6000: registered as rtc0
+[    0.178607] rtc-pm8xxx 1c40000.spmi:pmic@0:rtc@6000: setting system clock to 1971-12-16T20:02:12 UTC (61761732)
+[    0.178875] i2c_dev: i2c /dev entries driver
+[    0.182029] input: pm8941_pwrkey as /devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:pon@800/1c40000.spmi:pmic@0:pon@800:pwrkey/input/input0
+[    0.184506] input: pm8941_resin as /devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:pon@800/1c40000.spmi:pmic@0:pon@800:resin/input/input1
+[    0.207171] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.207224] arch-timer-mmio f120000.timer: mmio timer running at 19.20MHz (virt)
+[    0.207881] hid: raw HID events driver (C) Jiri Kosina
+[    0.208797] usbcore: registered new interface driver usbhid
+[    0.208822] usbhid: USB HID core driver
+[    0.224741] NET: Registered PF_INET6 protocol family
+[    0.227784] Segment Routing with IPv6
+[    0.227914] In-situ OAM (IOAM) with IPv6
+[    0.228148] NET: Registered PF_PACKET protocol family
+[    0.228655] Bluetooth: RFCOMM TTY layer initialized
+[    0.228687] Bluetooth: RFCOMM socket layer initialized
+[    0.228728] Bluetooth: RFCOMM ver 1.11
+[    0.228764] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    0.228790] Bluetooth: BNEP socket layer initialized
+[    0.228809] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    0.228831] Bluetooth: HIDP socket layer initialized
+[    0.230649] printk: legacy bootconsole [caprifb0] disabled
+[    0.252952] Loading compiled-in X.509 certificates
+[    0.326251] [drm] Initialized simpledrm 1.0.0 for 5c000000.framebuffer on minor 0
+[    0.368190] Console: switching to colour frame buffer device 90x100
+[    0.407673] simple-framebuffer 5c000000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.433155] qcom_rng 1b53000.rng: TRNG support not detected
+[    0.455120] qcom_scm: convention: smc arm 64
+[    0.462683] arm-smmu 59a0000.iommu: probing hardware configuration...
+[    0.462697] arm-smmu 59a0000.iommu: SMMUv2 with:
+[    0.462720] arm-smmu 59a0000.iommu: 	stage 1 translation
+[    0.462725] arm-smmu 59a0000.iommu: 	non-coherent table walk
+[    0.462729] arm-smmu 59a0000.iommu: 	(IDR0.CTTW overridden by FW configuration)
+[    0.462734] arm-smmu 59a0000.iommu: 	stream matching with 4 register groups
+[    0.462751] arm-smmu 59a0000.iommu: 	5 context banks (0 stage-2 only)
+[    0.462772] arm-smmu 59a0000.iommu: 	Supported page sizes: 0x61311000
+[    0.462778] arm-smmu 59a0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+[    0.462847] arm-smmu 59a0000.iommu: 	preserved 0 boot mappings
+[    0.465579] arm-smmu c600000.iommu: probing hardware configuration...
+[    0.465590] arm-smmu c600000.iommu: SMMUv2 with:
+[    0.465606] arm-smmu c600000.iommu: 	stage 1 translation
+[    0.465611] arm-smmu c600000.iommu: 	non-coherent table walk
+[    0.465615] arm-smmu c600000.iommu: 	(IDR0.CTTW overridden by FW configuration)
+[    0.465620] arm-smmu c600000.iommu: 	stream matching with 50 register groups
+[    0.465634] arm-smmu c600000.iommu: 	48 context banks (0 stage-2 only)
+[    0.465960] arm-smmu c600000.iommu: 	Supported page sizes: 0x61311000
+[    0.465967] arm-smmu c600000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+[    0.466018] arm-smmu c600000.iommu: 	preserved 0 boot mappings
+[    0.466961] platform 1b04000.dma-controller: Adding to iommu group 0
+[    0.467094] platform 1b3a000.crypto: Adding to iommu group 0
+[    0.467189] platform 4744000.mmc: Adding to iommu group 1
+[    0.467275] platform 4784000.mmc: Adding to iommu group 2
+[    0.467373] platform c800000.wifi: Adding to iommu group 3
+[    0.470132] ath10k_snoc c800000.wifi: supply vdd-3.3-ch1 not found, using dummy regulator
+[    0.475278] platform 4e00000.usb: Adding to iommu group 4
+[    0.488375] remoteproc remoteproc0: modem is available
+[    0.492234] input: gpio-keys as /devices/platform/gpio-keys/input/input2
+[    0.494424] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.606056] sdhci_msm 4784000.mmc: Got CD GPIO
+[    0.637033] l5: unsupportable voltage range: 3300000-3056000uV
+[    0.660722] Freeing initrd memory: 11372K
+[    0.664600] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.665689] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.665772] clk: Disabling unused clocks
+[    0.666112] PM: genpd: Disabling unused power domains
+[    0.675708] ALSA device list:
+[    0.675715]   No soundcards found.
+[    0.675742] Warning: unable to open an initial console.
+[    0.676829] mmc1: SDHCI controller on 4784000.mmc [4784000.mmc] using ADMA 64-bit
+[    0.689135] mmc0: SDHCI controller on 4744000.mmc [4744000.mmc] using ADMA 64-bit
+[    0.704142] Freeing unused kernel memory: 2368K
+[    0.704230] Run /init as init process
+[    0.704234]   with arguments:
+[    0.704237]     /init
+[    0.704240]   with environment:
+[    0.704243]     HOME=/
+[    0.704245]     TERM=linux
+[    0.704248]     rcu_nocbs=0-7
+[    0.704251]     wifimacaddr=XX:XX:XX:XX:XX:XX,XX:XX:XX:XX:XX:XX
+[    0.704254]     storage_mfrid=0x90
+[    0.783935] [m2] Ember M2 init, kernel 7.2.9-capri+
+[    0.790346] mmc0: new HS200 MMC card at address 0001
+[    0.792493] mmcblk0: mmc0:0001 hB8aP> 29.1 GiB
+[    0.799453]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p40 p41 p42 p43 p44 p45 p46 p47 p48 p49 p50 p51 p52 p53 p54 p55 p56 p57 p58 p59 p60 p61 p62 p63 p64 p65 p66 p67 p68 p69 p70 p71 p72 p73 p74 p75 p76 p77
+[    0.828959] mmcblk0boot0: mmc0:0001 hB8aP> 4.00 MiB
+[    0.832207] mmcblk0boot1: mmc0:0001 hB8aP> 4.00 MiB
+[    0.834281] mmcblk0rpmb: mmc0:0001 hB8aP> 16.0 MiB, chardev (245:0)
+[    0.884529] configfs-gadget.g1 gadget.0: HOST MAC XX:XX:XX:XX:XX:XX
+[    0.884585] configfs-gadget.g1 gadget.0: MAC XX:XX:XX:XX:XX:XX
+[    2.904569] [m2] usb0 172.16.42.1 up
+[    2.932925] /dev/disk/by-partlabel/modem_b: Can't lookup blockdev
+[    2.935933] [m2] modem_b mount FAILED
+[    2.943736] [m2] tqftpserv + rmtfs -r started
+[    2.952559] remoteproc remoteproc0: powering up modem
+[    2.952702] remoteproc remoteproc0: Direct firmware load for modem.mdt failed with error -2
+[    2.952718] remoteproc remoteproc0: request_firmware failed: -2
+[    2.952743] remoteproc remoteproc0: Boot failed: -2
+[   10.976109] platform a7c0000.pinctrl: deferred probe pending: (reason unknown)
+[   10.976203] sm6115-gpucc 5990000.clock-controller: sync_state() pending due to 596a000.gmu
+[   32.401327] random: crng init done
+[   63.857952] [m2] modem remoteproc: ? after 60s
+[  124.257870] [m2] no wlan0 after 60s
+[  124.278078] [m2] qrtr services: 3 lines
+[  124.286971] [m2] telnet 172.16.42.1 / serial ttyACM0
+[  274.716028] /dev/disk/by-partlabel/modem_b: Can't lookup blockdev
+[  411.849704] remoteproc remoteproc0: powering up modem
+[  411.849871] remoteproc remoteproc0: Direct firmware load for modem.mdt failed with error -2
+[  411.849891] remoteproc remoteproc0: request_firmware failed: -2
+[  411.849918] remoteproc remoteproc0: Boot failed: -2
+[  611.345429] EXT4-fs (mmcblk0p31): mounted filesystem 0a538a20-bbd8-4b16-ab7d-5d13118b500c ro without journal. Quota mode: disabled.
+[  679.605325] EXT4-fs (mmcblk0p31): unmounting filesystem 0a538a20-bbd8-4b16-ab7d-5d13118b500c.
+[  680.682522] remoteproc remoteproc0: powering up modem
+[  680.682746] remoteproc remoteproc0: Booting fw image modem.mdt, size 9100
+[  681.161053] remoteproc remoteproc0: remote processor modem is now up
+[  682.447058] ath10k_snoc c800000.wifi: qmi chip_id 0x120 chip_family 0x4007 board_id 0xff soc_id 0x40670000
+[  682.447115] ath10k_snoc c800000.wifi: qmi fw_version 0x324c830e fw_build_timestamp 2022-10-25 10:01 fw_build_id QC_IMAGE_VERSION_STRING=WLAN.HL.3.2.4-00782-QCAHLSWMTPLZ-1.533173.2.541547.4
+[  685.230738] ath10k_snoc c800000.wifi: wcn3990 hw1.0 target 0x00000008 chip_id 0x00000000 sub 0000:0000
+[  685.230796] ath10k_snoc c800000.wifi: kconfig debug 1 debugfs 1 tracing 0 dfs 0 testmode 0
+[  685.230833] ath10k_snoc c800000.wifi: firmware ver  api 5 features wowlan,mgmt-tx-by-reference,non-bmi crc32 b3d4b790
+[  685.269805] ath10k_snoc c800000.wifi: htt-ver 3.87 wmi-op 4 htt-op 3 cal file max-sta 32 raw 0 hwcrypto 1
+[  685.368128] ath: EEPROM regdomain: 0x0
+[  685.368169] ath: EEPROM indicates default country code should be used
+[  685.368178] ath: doing EEPROM country->regdmn map search
+[  685.368189] ath: country maps to regdmn code: 0x3a
+[  685.368197] ath: Country alpha2 being used: US
+[  685.368204] ath: Regpair used: 0x3a
+[  747.186673] ath10k_snoc c800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
+[  750.294141] ath10k_snoc c800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)
