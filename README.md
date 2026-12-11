@@ -23,11 +23,10 @@ Both devices track the same mainline release (v7.3) and the same Nura pmaports b
 | M2 modem + Wi-Fi | 2026-12-05 | modem remoteproc + QMI (45 QRTR services), Wi-Fi scan, from a RAM-booted Alpine initramfs |
 | v7.3 on torvalds/linux | 2026-12-11 | plain v7.3 + the bootloader layer: modem, Wi-Fi and microSD (SDR104) work |
 | [Nura on microSD](bench/2026-12-11-nura-microsd/) | 2026-12-11 | phosh install on the SD, RAM-booted; modem, Wi-Fi, USB SSH; full power cycle proven |
+| [M3 panel + GPU](bench/2026-12-11-nura-microsd/#m3-panel-backlight-and-gpu) | 2026-12-11 | real DSI panel (Holitech HTF065H045 / Himax HX83102D), backlight control and blanking, Adreno 610 on freedreno |
 
-Not yet: the panel driver (Himax HX83102D; today the display is the bootloader's
-framebuffer), touch (Himax SPI; the lockscreen shows but can't be unlocked on the device,
-so use SSH), mobile data (no IPA for SM6115 in mainline), GPU (Adreno 610), audio, battery,
-Bluetooth.
+Not yet: touch (Himax SPI; the lockscreen shows but can't be unlocked on the device, so use
+SSH), mobile data (no IPA for SM6115 in mainline), audio, battery, Bluetooth.
 
 ## The two bootloader rules
 

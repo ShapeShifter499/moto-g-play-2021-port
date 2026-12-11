@@ -26,14 +26,43 @@ untouched. A full power cycle (Nura → fastboot → RAM boot → the same insta
 
 ## Not yet
 
-- **Touch** (Himax SPI) and the **panel driver** (Himax HX83102D). The greeter is drawn on
-  the bootloader framebuffer but can't be unlocked on the device. Use SSH.
+- **Touch** (Himax SPI). The greeter can't be unlocked on the device. Use SSH.
 - **Mobile data.** ModemManager finds the modem but reports "Failed to find a net port":
   mainline has no IPA support for SM6115/SM4250 yet.
-- **GPU** (Adreno 610; freedreno and turnip support it once the display path is up),
-  audio, battery, Bluetooth.
+- Audio, battery, Bluetooth.
 - **The clock** starts two days behind: nothing sets the time without network, and the RTC
   isn't used yet.
+
+## M3: panel, backlight and GPU
+
+Same day, later. The first lockscreen above ran on `simpledrm`. Pressing the power button
+blanked it, but the backlight stayed lit: on this phone the panel itself drives the backlight
+through DCS commands (LineageOS uses `bl_ctrl_dcs` for every guamna panel), so without a
+panel driver nothing could turn it off.
+
+The panel reports itself as `qcom,mdss_dsi_hx83102d_hlt_video`: Holitech with a Himax
+HX83102D controller, 720×1600. Mainline already has it as `holitech,htf065h045` in
+`panel-himax-hx83102`, which Val Packett added for the Moto G9 Play (guamp). The device tree
+follows Val's guamp series, checked against LineageOS's guamna display DT:
+
+- the panel's enable GPIO is 82, pp1800 is L9A, and TE is GPIO 81;
+- the PMI632 LCDB bias rails (±5.5 V) are a fixed supply for now, because mainline has no
+  LCDB regulator driver yet;
+- the display and GPU clock controllers are built in. As modules, MDSS hit the
+  deferred-probe timeout before the rootfs loaded them.
+
+The Adreno 610 has no GMU. It needs only the generic `a630_sqe.fw`
+(`firmware-qcom-adreno-a610`) and Motorola's zap shader, which msm-firmware-loader already
+exposes from the phone's own partitions as `a610_zap.mbn`.
+
+Result, from the packaged kernel `linux-motorola-guamna-7.3.0-r1` booted from the SD:
+
+- `msm_dpu` binds DSI0, and DSI-1 is connected and shows the greeter;
+- `/sys/class/backlight/5e94000.dsi.0` appears, and the shell sets the brightness;
+- the power button toggles DPMS On/Off and `bl_power` 0/4, so the backlight really goes off;
+- the GPU binds and loads its firmware, and phoc runs on freedreno.
+
+Commits: kernel `e8210f37ba80` (guamna/v7.3), pmaports `3ea7de9d7c`.
 
 ## Install (once)
 
